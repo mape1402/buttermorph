@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "repository": "mape1402/buttermorph",
+  "evaluatedSourceSha": "9c0220571b45716bdccdc9ca531e9fddb94383f8",
+  "packages": [
+    {
+      "id": "ButterMorph",
+      "project": "src/ButterMorph/ButterMorph.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Contracts",
+      "project": "src/ButterMorph.Contracts/ButterMorph.Contracts.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Design",
+      "project": "src/ButterMorph.Design/ButterMorph.Design.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Json",
+      "project": "src/ButterMorph.Json/ButterMorph.Json.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Json.Schema",
+      "project": "src/ButterMorph.Json.Schema/ButterMorph.Json.Schema.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Language",
+      "project": "src/ButterMorph.Language/ButterMorph.Language.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Language.CSharp",
+      "project": "src/ButterMorph.Language.CSharp/ButterMorph.Language.CSharp.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.SchemaDesign",
+      "project": "src/ButterMorph.SchemaDesign/ButterMorph.SchemaDesign.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "ButterMorph.Web.Razor",
+      "project": "src/ButterMorph.Web.Razor/ButterMorph.Web.Razor.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net9.0",
+        "net10.0"
+      ]
+    }
+  ],
+  "excludedProjects": [
+    "samples/ButterMorph.Playground/ButterMorph.Playground.csproj",
+    "samples/ButterMorph.SampleSharedTypes/ButterMorph.SampleSharedTypes.csproj",
+    "samples/ButterMorph.StudioPlayground/ButterMorph.StudioPlayground.csproj",
+    "tests/ButterMorph.IntegrationTests/ButterMorph.IntegrationTests.csproj",
+    "tests/ButterMorph.PerformanceTests/ButterMorph.PerformanceTests.csproj",
+    "tests/ButterMorph.UnitTests/ButterMorph.UnitTests.csproj",
+    "eng/SymbolVerification/SymbolVerification.csproj",
+    "tests/ButterMorph.SymbolVerification.Tests/ButterMorph.SymbolVerification.Tests.csproj"
+  ],
+  "testProjects": [
+    "tests/ButterMorph.IntegrationTests/ButterMorph.IntegrationTests.csproj",
+    "tests/ButterMorph.PerformanceTests/ButterMorph.PerformanceTests.csproj",
+    "tests/ButterMorph.UnitTests/ButterMorph.UnitTests.csproj",
+    "tests/ButterMorph.SymbolVerification.Tests/ButterMorph.SymbolVerification.Tests.csproj"
+  ],
+  "verificationFrameworks": [
+    "net9.0",
+    "net10.0"
+  ],
+  "testFrameworks": [
+    "net10.0"
+  ],
+  "coverage": {
+    "existingWorkflowFloor": null,
+    "lineMinimum": 80,
+    "branchMinimum": 68,
+    "requireMeasuredBaseline": true,
+    "proposalBasis": "Measured library-only 9713/12014 lines (80.8473%) and4007/5868 branches (68.2856%) over all9shipping assemblies. No previous numeric workflow floor. Non-regression floors80/68 submitted with the replication PR for peer agreement.",
+    "reportGeneratorVersion": "5.6.4"
+  },
+  "versionProviders": {
+    "preserveExplicitVersion": true,
+    "centralPackageManagement": true,
+    "publicVersionSelected": false
+  },
+  "symbolFormat": "snupkg",
+  "publicationEnabledByInventory": false
+}

@@ -1,9 +1,9 @@
 # ButterMorph
 
-[![Build](https://github.com/mape1402/buttermorph/actions/workflows/build-and-release.yml/badge.svg)](https://github.com/mape1402/buttermorph/actions/workflows/build-and-release.yml)
+[![Build](https://github.com/mape1402/buttermorph/actions/workflows/library-verification.yml/badge.svg)](https://github.com/mape1402/buttermorph/actions/workflows/library-verification.yml)
 [![NuGet](https://img.shields.io/nuget/v/ButterMorph.svg?label=NuGet)](https://www.nuget.org/packages/ButterMorph)
 [![Downloads](https://img.shields.io/nuget/dt/ButterMorph.svg?label=Downloads)](https://www.nuget.org/packages/ButterMorph)
-[![Coverage](https://img.shields.io/badge/Coverage-78%25-yellowgreen)](https://github.com/mape1402/buttermorph/actions/workflows/build-and-release.yml)
+[![Coverage](https://img.shields.io/badge/Coverage-checked_in_CI-blue)](https://github.com/mape1402/buttermorph/actions/workflows/library-verification.yml)
 [![License](https://img.shields.io/github/license/mape1402/buttermorph.svg)](LICENSE)
 
 ![ButterMorph data transformation flow](assets/buttermorph-hero-v2.png)
@@ -691,7 +691,7 @@ Create all packages locally:
 dotnet pack ButterMorph.sln --configuration Release --output ./nupkgs
 ```
 
-The GitHub Actions flow uses `.github/workflows/build-and-release.yml`. Pull requests build and test the solution; production releases use release branches named `releases/vX.Y.Z` or a `.release` marker containing `vX.Y.Z`, then publish packages through NuGet Trusted Publishing.
+The read-only GitHub Actions workflows use `.github/workflows/library-verification.yml` and `release-verification.yml`. Pull requests and main build all shipping frameworks, run existing tests/analyzers and require measured coverage plus complete dependency-audit evidence; they cannot publish. The authorized private controller handles immutable private builds and accepted stable release promotion. Public publishing requires complete-delivery human UAT acceptance, exact final package/dependency qualification and the existing release branch/marker contract.
 
 ## Design Principles
 
