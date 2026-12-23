@@ -11,6 +11,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 /// <summary>
 /// Verifies the reusable Razor designer in the playground host.
@@ -1747,6 +1748,45 @@ public sealed class RazorDesignerIntegrationTests : IClassFixture<WebApplication
         Assert.Equal("payload-host-flow", ReadString(viewJson, "key"));
         Assert.Equal("Payload Host Flow", ReadString(viewJson, "displayName"));
         Assert.Contains("Code", ReadString(viewJson, "jsonSchema"), StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Verifies that popup rejections preserve field diagnostics and the original text details.
+    /// </summary>
+    /// <returns>The asynchronous test task.</returns>
+    [Fact]
+    public async Task PayloadSchemaDesignerHostFlowPreservesFieldDiagnostics()
+    {
+        using WebApplicationFactory<Program> factory = _factory.WithWebHostBuilder(builder =>
+            builder.ConfigureServices(services =>
+            {
+                services.RemoveAll<IButterMorphPayloadSchemaDesignerHost>();
+                services.AddSingleton<IButterMorphPayloadSchemaDesignerHost>(new RejectingPayloadSchemaDesignerHost());
+            }));
+        using HttpClient client = factory.CreateClient();
+        string html = await client.GetStringAsync("/buttermorph/payload-schema/designer" + QueryMarker() + "context=rejected&mode=create&popup=true");
+        using HttpRequestMessage request = new(HttpMethod.Post, ExtractFormAction(html));
+        request.Headers.Add("X-ButterMorph-Host-Flow", "true");
+        request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = ExtractToken(html),
+            ["SchemaKey"] = "occupied",
+            ["SchemaName"] = "Test",
+            ["PayloadSchemaJson"] = """{"type":"object","properties":{"Code":{"type":"string"}}}"""
+        });
+
+        using HttpResponseMessage response = await client.SendAsync(request);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using JsonDocument json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        JsonElement result = json.RootElement;
+        Assert.False(result.GetProperty("hostSaveCompleted").GetBoolean());
+        Assert.Equal("Review this schema.", result.GetProperty("message").GetString());
+        Assert.Equal("Already taken.", Assert.Single(result.GetProperty("details").EnumerateArray()).GetString());
+        JsonElement diagnostic = Assert.Single(result.GetProperty("diagnostics").EnumerateArray());
+        Assert.Equal("Key", diagnostic.GetProperty("path").GetString());
+        Assert.Equal("DuplicateKey", diagnostic.GetProperty("code").GetString());
+        Assert.Equal("Already taken.", diagnostic.GetProperty("message").GetString());
+        Assert.Equal("Error", diagnostic.GetProperty("severity").GetString());
     }
 
     /// <summary>
