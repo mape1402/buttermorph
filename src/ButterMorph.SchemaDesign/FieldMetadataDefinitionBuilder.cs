@@ -1,5 +1,6 @@
 namespace ButterMorph.SchemaDesign;
 
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using ButterMorph.Abstractions;
@@ -164,7 +165,20 @@ public sealed class FieldMetadataDefinitionBuilder : IFieldMetadataDefinitionBui
             }
         }
 
+        ValidateLength(input.MinLength, diagnostics, "MinLength", "BMSD209");
+        ValidateLength(input.MaxLength, diagnostics, "MaxLength", "BMSD210");
+
         return diagnostics;
+    }
+
+    // Validates optional non-negative length constraints before producing a definition.
+    private static void ValidateLength(string value, List<DiagnosticEntry> diagnostics, string path, string code)
+    {
+        if (!string.IsNullOrWhiteSpace(value)
+            && (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int length) || length < 0))
+        {
+            diagnostics.Add(CreateDiagnostic(code, "Length must be a non-negative 32-bit integer.", path));
+        }
     }
 
     // Validates JSON schema fragments used by complex metadata fields.
@@ -207,8 +221,8 @@ public sealed class FieldMetadataDefinitionBuilder : IFieldMetadataDefinitionBui
         using MemoryStream stream = new();
         using Utf8JsonWriter writer = new(stream, new JsonWriterOptions { Indented = false });
         writer.WriteStartObject();
-        WriteString(writer, "minLength", input.MinLength);
-        WriteString(writer, "maxLength", input.MaxLength);
+        WriteLength(writer, "minLength", input.MinLength);
+        WriteLength(writer, "maxLength", input.MaxLength);
         WriteString(writer, "pattern", input.Pattern);
         WriteString(writer, "minimum", input.Minimum);
         WriteString(writer, "maximum", input.Maximum);
@@ -229,6 +243,15 @@ public sealed class FieldMetadataDefinitionBuilder : IFieldMetadataDefinitionBui
         writer.Flush();
 
         return Encoding.UTF8.GetString(stream.ToArray());
+    }
+
+    // Writes a validated length as a JSON number, preserving zero.
+    private static void WriteLength(Utf8JsonWriter writer, string key, string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            writer.WriteNumber(key, int.Parse(value, NumberStyles.Integer, CultureInfo.InvariantCulture));
+        }
     }
 
     // Creates validation JSON as a dictionary of JSON values.

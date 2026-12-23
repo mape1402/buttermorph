@@ -1932,7 +1932,7 @@ public sealed class RazorDesignerIntegrationTests : IClassFixture<WebApplication
         string html = await client.GetStringAsync("/buttermorph/payload-schema/designer" + QueryMarker() + "context=payload-customer-profile&popup=true");
 
         Assert.Contains("buttermorph-schema.css?v=schema-import-1", html, StringComparison.Ordinal);
-        Assert.Contains("buttermorph-schema-builder.js?v=schema-import-1", html, StringComparison.Ordinal);
+        Assert.Contains("buttermorph-schema-builder.js?v=schema-import-2", html, StringComparison.Ordinal);
         Assert.Contains("id=\"schema-import-button\"", html, StringComparison.Ordinal);
         Assert.Contains("context=payload-customer-profile", html, StringComparison.Ordinal);
         Assert.Contains("popup=true", html, StringComparison.Ordinal);
