@@ -1,5 +1,7 @@
 namespace ButterMorph.Web.Razor;
 
+using ButterMorph.Abstractions;
+
 /// <summary>
 /// Represents a schema designer host save response.
 /// </summary>
@@ -29,6 +31,11 @@ public sealed class SchemaDesignerHostSaveResponse
     /// Gets or sets detailed user-facing save messages.
     /// </summary>
     public IReadOnlyCollection<string> Details { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets structured validation diagnostics returned by the schema host.
+    /// </summary>
+    public IReadOnlyCollection<DiagnosticEntry> Diagnostics { get; set; } = [];
 
     /// <summary>
     /// Gets or sets the safe local return URL for non-opener host flows.

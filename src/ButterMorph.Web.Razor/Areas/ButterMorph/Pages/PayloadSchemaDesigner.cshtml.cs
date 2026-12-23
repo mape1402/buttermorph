@@ -2,6 +2,7 @@ namespace ButterMorph.Web.Razor;
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ButterMorph.Abstractions;
 using ButterMorph.SchemaDesign;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -225,7 +226,7 @@ public sealed class PayloadSchemaDesignerModel : PageModel
             Message = "Schema validation failed.";
             if (IsPopupRequest())
             {
-                return new JsonResult(CreateHostSaveResponse("ButterMorphPayloadSchemaDesignerSaved"));
+                return new JsonResult(CreateHostSaveResponse("ButterMorphPayloadSchemaDesignerSaved", result.Diagnostics));
             }
 
             return Page();
@@ -257,14 +258,14 @@ public sealed class PayloadSchemaDesignerModel : PageModel
         SavedContextKey = ResolveContextKey();
         if (saveResult.Succeeded && IsPopupRequest())
         {
-            return new JsonResult(CreateHostSaveResponse("ButterMorphPayloadSchemaDesignerSaved"));
+            return new JsonResult(CreateHostSaveResponse("ButterMorphPayloadSchemaDesignerSaved", saveResult.Diagnostics));
         }
 
         if (IsPopupRequest())
         {
             Message = saveResult.Message;
             MessageDetails = saveResult.Diagnostics.Select(diagnostic => diagnostic.Message).ToArray();
-            return new JsonResult(CreateHostSaveResponse("ButterMorphPayloadSchemaDesignerSaved"));
+            return new JsonResult(CreateHostSaveResponse("ButterMorphPayloadSchemaDesignerSaved", saveResult.Diagnostics));
         }
 
         if (saveResult.Succeeded)
@@ -698,7 +699,9 @@ public sealed class PayloadSchemaDesignerModel : PageModel
     }
 
     // Creates the host flow save response.
-    private SchemaDesignerHostSaveResponse CreateHostSaveResponse(string messageType)
+    private SchemaDesignerHostSaveResponse CreateHostSaveResponse(
+        string messageType,
+        IReadOnlyCollection<DiagnosticEntry> diagnostics = null)
     {
         return new SchemaDesignerHostSaveResponse
         {
@@ -707,6 +710,7 @@ public sealed class PayloadSchemaDesignerModel : PageModel
             MessageType = messageType,
             Message = Message,
             Details = MessageDetails,
+            Diagnostics = diagnostics ?? [],
             SafeReturnUrl = ResolveSafeReturnUrl()
         };
     }
