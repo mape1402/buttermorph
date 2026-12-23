@@ -486,11 +486,24 @@
         }
     }
 
+    // Canonicalizes legacy text lengths without changing other constraint values.
+    function normalizeLengthConstraint(key, value) {
+        if ((key === "minLength" || key === "maxLength")
+            && value !== null && String(value).trim() !== ""
+            && (typeof value === "string" || typeof value === "number")) {
+            const length = Number(value);
+            if (Number.isInteger(length) && length >= 0 && length <= 2147483647) {
+                return length;
+            }
+        }
+        return value;
+    }
+
     function readValidation(definition) {
         const result = {};
         ["minLength", "maxLength", "pattern", "minimum", "maximum", "precision", "scale", "minItems", "maxItems", "enum"].forEach(function (key) {
             if (definition[key] !== undefined) {
-                result[key] = definition[key];
+                result[key] = normalizeLengthConstraint(key, definition[key]);
             }
         });
         return result;
@@ -529,7 +542,10 @@
             return { name: name, definition: definition, required: required };
         }
 
-        Object.assign(definition, safeJson(field.dataset.validation || "{}"));
+        const validation = safeJson(field.dataset.validation || "{}");
+        Object.keys(validation).forEach(function (key) {
+            definition[key] = normalizeLengthConstraint(key, validation[key]);
+        });
         if (definition.type === "object") {
             const childSchema = buildRootSchema(field.querySelector(".child-fields-list"), defs, metadataDefs);
             definition.properties = childSchema.properties;
@@ -767,7 +783,7 @@
         validationHost.innerHTML = "";
         const validation = safeJson(field.dataset.validation || "{}");
         getValidationKeys(field).forEach(function (key) {
-            validationHost.appendChild(createValidationInput(key, validation[key] || ""));
+            validationHost.appendChild(createValidationInput(key, validation[key] ?? ""));
         });
         if (validationHost.children.length === 0) {
             const empty = document.createElement("p");
@@ -825,6 +841,12 @@
         const input = document.createElement("input");
         input.className = "form-control";
         input.dataset.key = key;
+        if (key === "minLength" || key === "maxLength") {
+            input.type = "number";
+            input.min = "0";
+            input.max = "2147483647";
+            input.step = "1";
+        }
         input.value = value;
         label.appendChild(input);
         return label;
@@ -1109,12 +1131,16 @@
         if (!activeValidationField) {
             return;
         }
+        const inputs = Array.from(document.querySelectorAll("#field-validation-fields input"));
+        if (inputs.some(function (input) { return !input.reportValidity(); })) {
+            return;
+        }
         const validation = {};
-        document.querySelectorAll("#field-validation-fields input").forEach(function (input) {
+        inputs.forEach(function (input) {
             if (!input.value) {
                 return;
             }
-            validation[input.dataset.key] = input.value;
+            validation[input.dataset.key] = normalizeLengthConstraint(input.dataset.key, input.value);
         });
         activeValidationField.dataset.validation = JSON.stringify(validation);
         closeModal("field-validation-modal");

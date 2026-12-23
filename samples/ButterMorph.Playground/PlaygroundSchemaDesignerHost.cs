@@ -141,7 +141,8 @@ internal sealed class PlaygroundSchemaDesignerHost :
         {
             return Task.FromResult(new ButterMorphFieldMetadataDesignerLoadResult
             {
-                Input = CreateMetadataInput(save),
+                Definition = System.Text.Json.JsonSerializer.Deserialize<CustomFieldDefinition>(
+                    save.JsonSchema, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)),
                 ShowManualActions = false
             });
         }

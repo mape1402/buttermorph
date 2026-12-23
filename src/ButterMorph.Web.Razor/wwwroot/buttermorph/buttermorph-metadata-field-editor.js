@@ -398,7 +398,7 @@
         validationHost.innerHTML = "";
         const validation = readJson(field.dataset.validation || "{}", {});
         getValidationKeys(field).forEach(function (key) {
-            validationHost.appendChild(createValidationInput(key, validation[key] || ""));
+            validationHost.appendChild(createValidationInput(key, validation[key] ?? ""));
         });
     }
 
@@ -409,6 +409,12 @@
         const input = document.createElement("input");
         input.className = "form-control";
         input.dataset.key = key;
+        if (key === "minLength" || key === "maxLength") {
+            input.type = "number";
+            input.min = "0";
+            input.max = "2147483647";
+            input.step = "1";
+        }
         input.value = value;
         label.appendChild(input);
         return label;
@@ -418,10 +424,14 @@
         if (!activeValidationField) {
             return;
         }
+        const inputs = Array.from(document.querySelectorAll("#field-validation-fields input"));
+        if (inputs.some(function (input) { return !input.reportValidity(); })) {
+            return;
+        }
         const validation = {};
-        document.querySelectorAll("#field-validation-fields input").forEach(function (input) {
+        inputs.forEach(function (input) {
             if (input.value) {
-                validation[input.dataset.key] = input.value;
+                validation[input.dataset.key] = normalizeLengthConstraint(input.dataset.key, input.value);
             }
         });
         activeValidationField.dataset.validation = JSON.stringify(validation);
@@ -449,11 +459,24 @@
         return [];
     }
 
+    // Canonicalizes legacy text lengths without changing other constraint values.
+    function normalizeLengthConstraint(key, value) {
+        if ((key === "minLength" || key === "maxLength")
+            && value !== null && String(value).trim() !== ""
+            && (typeof value === "string" || typeof value === "number")) {
+            const length = Number(value);
+            if (Number.isInteger(length) && length >= 0 && length <= 2147483647) {
+                return length;
+            }
+        }
+        return value;
+    }
+
     function readValidation(definition) {
         const validation = {};
         ["minLength", "maxLength", "pattern", "minimum", "maximum", "precision", "scale", "minItems", "maxItems", "dateMinimum", "dateMaximum"].forEach(function (key) {
             if (definition[key] !== undefined && definition[key] !== null && definition[key] !== "") {
-                validation[key] = definition[key];
+                validation[key] = normalizeLengthConstraint(key, definition[key]);
             }
         });
         return validation;
@@ -462,7 +485,7 @@
     function applyValidation(definition, validation) {
         Object.keys(validation || {}).forEach(function (key) {
             if (validation[key] !== "") {
-                definition[key] = validation[key];
+                definition[key] = normalizeLengthConstraint(key, validation[key]);
             }
         });
     }
