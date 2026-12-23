@@ -18,3 +18,4 @@ coverage/
 *.coveragexml
 *.opencover.xml
 *.cobertura.xml
+artifacts/
