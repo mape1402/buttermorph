@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ButterMorph Schema Designer</title>
-    <link rel="stylesheet" href="/_content/ButterMorph.Web.Razor/buttermorph/buttermorph-schema.css?v=schema-import-1" />
+    <link rel="stylesheet" href="/_content/ButterMorph.Web.Razor/buttermorph/buttermorph-schema.css?v=schema-import-2" />
     <script src="/_content/ButterMorph.Web.Razor/buttermorph/buttermorph-theme.js?v=1" defer></script>
 </head>
 <body class="bm-schema-page"
@@ -36,11 +36,11 @@
             <div class="bm-schema-editor-scroll">
                 <section class="row g-3 mb-3">
                     <div class="col-md-3">
-                        <label class="form-label">Key</label>
+                        <label class="form-label" asp-for="SchemaKey">Key <span class="bm-schema-required" aria-hidden="true">*</span></label>
                         <input class="form-control" asp-for="SchemaKey" placeholder="Unique schema key" required />
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label">Name</label>
+                        <label class="form-label" asp-for="SchemaName">Name <span class="bm-schema-required" aria-hidden="true">*</span></label>
                         <input class="form-control" asp-for="SchemaName" placeholder="Display name" required />
                     </div>
                     <div class="col-md-6">
@@ -50,7 +50,7 @@
                 </section>
                 <section class="row g-3 mb-3">
                     <div class="col-md-2">
-                        <label class="form-label">Version</label>
+                        <label class="form-label" asp-for="SchemaVersion">Version <span class="bm-schema-required" aria-hidden="true">*</span></label>
                         <input class="form-control" asp-for="SchemaVersion" placeholder="1.0.0" maxlength="13" required />
                     </div>
                     <div class="col-md-5">

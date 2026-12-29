@@ -184,6 +184,8 @@ textarea.form-control, textarea { min-height: 5rem; resize: vertical; }
 .col-md-10 { grid-column: span 10; }
 .col-md-11 { grid-column: span 11; }
 .form-label { display: block; color: var(--bm-schema-muted); font-size: .68rem; font-weight: 800; margin-bottom: .12rem; }
+.bm-schema-required { color: var(--bm-schema-danger); }
+.bm-schema-was-validated .form-control:invalid { border-color: var(--bm-schema-danger); box-shadow: 0 0 0 2px rgba(185, 28, 28, .16); }
 .form-check { display: flex; align-items: center; gap: .35rem; min-height: 1.8rem; }
 .form-check-input, .bm-schema-checkbox { accent-color: var(--bm-schema-primary); }
 .event-schema-block { border: 1px solid var(--bm-schema-border); border-radius: 8px; background-color: var(--bm-schema-panel-soft); padding: 1rem; }
