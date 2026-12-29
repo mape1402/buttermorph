@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ButterMorph Schema Type Designer</title>
-    <link rel="stylesheet" href="/_content/ButterMorph.Web.Razor/buttermorph/buttermorph-schema.css?v=22" />
+    <link rel="stylesheet" href="/_content/ButterMorph.Web.Razor/buttermorph/buttermorph-schema.css?v=23" />
     <script src="/_content/ButterMorph.Web.Razor/buttermorph/buttermorph-theme.js?v=1" defer></script>
 </head>
 <body class="bm-schema-page bm-schema-type-designer"
@@ -35,11 +35,11 @@
             <div class="bm-schema-editor-scroll">
                 <section class="row g-3 mb-3">
                     <div class="col-md-3">
-                        <label class="form-label">Key</label>
+                        <label class="form-label" asp-for="Input.Key">Key <span class="bm-schema-required" aria-hidden="true">*</span></label>
                         <input class="form-control" asp-for="Input.Key" placeholder="Unique type key" required />
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Name</label>
+                        <label class="form-label" asp-for="Input.Name">Name <span class="bm-schema-required" aria-hidden="true">*</span></label>
                         <input class="form-control" asp-for="Input.Name" placeholder="Display name" required />
                     </div>
                     <div class="col-md-5">
@@ -55,7 +55,7 @@
 
                 <section class="row g-3 mb-3">
                     <div class="col-md-3">
-                        <label class="form-label">Version</label>
+                        <label class="form-label" asp-for="Input.VersionNumber">Version <span class="bm-schema-required" aria-hidden="true">*</span></label>
                         <input class="form-control" asp-for="Input.VersionNumber" placeholder="1.0.0" maxlength="13" required />
                     </div>
                     <div class="col-md-6">
