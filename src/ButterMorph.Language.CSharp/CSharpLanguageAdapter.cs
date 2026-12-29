@@ -76,6 +76,7 @@ public sealed class CSharpLanguageAdapter : IButterMorphLanguageAdapter, IButter
         profile.TypeMappings.AddRange(
         [
             Mapping("string", "builtin", "string", "builtin"),
+            Mapping("integer", "builtin", "int", "builtin"),
             Mapping("number", "builtin", "decimal", "builtin"),
             Mapping("boolean", "builtin", "bool", "builtin"),
             Mapping("date", "builtin", "DateOnly", "builtin"),
